@@ -9,9 +9,9 @@
 ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═════╝ ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝
 ```
 
-**Linux Security Auditor — Auto-Install · 10 Modules · Zero Dependencies**
+**Linux Security Auditor — Auto-Install · 10 Módulos · Zero Dependencies**
 
-[![Shell](Captura desde 2026-02-27 17-28-03.png)
+[![Shell](https://img.shields.io/badge/shell-bash-1f425f?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
 [![Platform](https://img.shields.io/badge/platform-Linux-orange?logo=linux&logoColor=white)](https://kernel.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Version](https://img.shields.io/badge/version-2.0-blue)](https://github.com/tuusuario/ShieldScan/releases)
@@ -29,6 +29,39 @@
 **ShieldScan** es una herramienta de auditoría de seguridad para sistemas Linux escrita en Bash puro. Detecta vulnerabilidades, procesos maliciosos, configuraciones inseguras, rootkits, puertos peligrosos y más — **sin necesidad de instalar nada manualmente**: el propio script instala las dependencias que faltan.
 
 Diseñado para administradores de sistemas, pentesters, estudiantes de ciberseguridad y cualquiera que quiera saber qué tan seguro está su Linux.
+
+---
+
+## 📸 Screenshots
+
+> Capturas reales de ShieldScan v2.0 corriendo en Ubuntu 24.04 LTS · Kernel 6.8.0-101-generic
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/captura1.png" width="100%"/><br/>
+      <sub><b>Módulos 2–3:</b> Detección de procesos ocultos, sesiones activas,<br/>usuarios con UID 0 y grupos con escalada de privilegios (docker)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/captura3.png" width="100%"/><br/>
+      <sub><b>Módulo 4:</b> Escaneo completo de archivos SUID/SGID no estándar,<br/>ejecutables en /tmp y análisis de permisos críticos</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="screenshots/captura4.png" width="100%"/><br/>
+      <sub><b>Módulos 7–8:</b> ClamAV instalado automáticamente, verificación<br/>de integridad de binarios críticos y symlinks inesperados</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="screenshots/captura2.png" width="100%"/><br/>
+      <sub><b>Módulos 8–9:</b> Verificación de ld.so.preload, módulos del kernel,<br/>búsqueda de shells inversas y escaneo de malware con ClamAV</sub>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 ---
 
@@ -115,31 +148,40 @@ sudo bash shieldscan.sh -s
   +==================================================+
 
   Host:          mi-servidor
-  OS:            Ubuntu 22.04.3 LTS
-  Kernel:        5.15.0-88-generic
+  OS:            Ubuntu 24.04 LTS
+  Kernel:        6.8.0-101-generic
   Usuario:       root (EUID=0)
-  Fecha:         2026-02-27 23:15:05
+  Fecha:         2026-02-27 17:28:03
   Pkg Mgr:       apt
 
 ╔══════════════════════════════════════════════╗
-  MODULO 1: PUERTOS ABIERTOS Y CONEXIONES
+  MODULO 3: USUARIOS Y PRIVILEGIOS
 ╚══════════════════════════════════════════════╝
-[*] Verificando puertos de alto riesgo...
-[!] ALERTA:  Puerto 4444 — backdoor/Metasploit. Investiga URGENTE.
-[~] AVISO:   Puerto Redis (6379) abierto — ¿tiene requirepass configurado?
-[✓] Sin conexiones externas establecidas.
-
-...
+[*] Cuentas con UID 0 (root):
+[v] Solo 'root' tiene UID 0.
+[*] Miembros de grupos privilegiados:
+    | Grupo 'sudo': spkide
+[~] AVISO:  Grupo 'docker' permite escalada de privilegios! Miembros: spkide
 
 ╔══════════════════════════════════════════════╗
-  RESUMEN FINAL DE AUDITORIA
+  MODULO 9: DETECCION DE MALWARE Y ROOTKITS
 ╚══════════════════════════════════════════════╝
+[*] Buscando shells inversas en memoria...
+[v] Sin shells inversas activas.
+[*] ClamAV: escaneando /tmp, /var/tmp, /dev/shm, /home, /root...
+[v] ClamAV: sin amenazas.
+[v] /etc/ld.so.preload no existe — OK.
+[v] Sin modulos del kernel sospechosos.
 
-  | Modulos ejecutados:                  10 |
-  | Alertas criticas:                     2 |
-  | Avisos:                               5 |
+  +------------------------------------------+
+  |        RESULTADOS DE LA AUDITORIA        |
+  +------------------------------------------+
+  | Modulos ejecutados:                  10  |
+  | Alertas criticas:                     0  |
+  | Avisos:                              12  |
+  +------------------------------------------+
 
-  [!!] RIESGO MODERADO — 2 alerta(s) criticas.
+  [~] ATENCION RECOMENDADA — 12 aviso(s) menores.
 ```
 
 ---
@@ -153,7 +195,7 @@ ShieldScan instala automáticamente lo que falta. Estas son las herramientas que
 | `ss` / `netstat` | Escaneo de puertos | ✅ |
 | `nmap` | Escaneo profundo (modo -f) | ✅ |
 | `lsof` | Conexiones por proceso | ✅ |
-| `clamav` + `freshclam` | Antivirus + firmas | ✅ |
+| `clamav` + `freshclam` | Antivirus + firmas actualizadas | ✅ |
 | `chkrootkit` | Detección de rootkits | ✅ |
 | `rkhunter` | Detección de rootkits | ✅ |
 | `fail2ban` | Protección SSH brute-force | ✅ |
@@ -214,6 +256,11 @@ ShieldScan/
 ├── shieldscan.sh          # Script principal
 ├── README.md              # Este archivo
 ├── LICENSE                # Licencia MIT
+├── screenshots/           # Capturas de pantalla reales
+│   ├── captura1.png       # Módulos 2-3: Procesos y usuarios
+│   ├── captura2.png       # Módulos 8-9: Integridad y malware
+│   ├── captura3.png       # Módulo 4: SUID/SGID y archivos
+│   └── captura4.png       # Módulos 7-8: Updates e integridad
 └── .github/
     └── workflows/
         └── shellcheck.yml # CI — validación de sintaxis Bash
@@ -235,7 +282,7 @@ Las contribuciones son bienvenidas. Para contribuir:
 - [ ] Módulo 11: Auditoría de contenedores Docker/Podman
 - [ ] Módulo 12: Análisis de logs en tiempo real
 - [ ] Módulo 13: Detección de CVEs en paquetes instalados
-- [ ] Soporte para Alpine Linux (`apk`)
+- [ ] Soporte completo para Alpine Linux (`apk`)
 - [ ] Modo de monitoreo continuo con alertas
 - [ ] Output en formato JSON para integración con SIEM
 
