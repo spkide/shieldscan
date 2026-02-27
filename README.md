@@ -11,7 +11,7 @@
 
 **Linux Security Auditor — Auto-Install · 10 Modules · Zero Dependencies**
 
-[![Shell](https://img.shields.io/badge/shell-bash-1f425f?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
+[![Shell](Captura desde 2026-02-27 17-28-03.png)
 [![Platform](https://img.shields.io/badge/platform-Linux-orange?logo=linux&logoColor=white)](https://kernel.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Version](https://img.shields.io/badge/version-2.0-blue)](https://github.com/tuusuario/ShieldScan/releases)
